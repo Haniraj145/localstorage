@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+   background-color: black;
+}
+
+div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+#btn1{
+   margin:35px;
+   padding:10px;
+    background-color: yellow;
+    border-radius: 20px;
+    border:2px solid black;
+font-weight:bold;
+}
+
+#btn2{
+   margin:35px;
+   padding:10px;
+    background-color: yellow;
+    border-radius: 20px;
+    border:2px solid black;
+   font-weight:bold; 
+}
+
+#btn3{
+   margin:35px;
+   padding:10px;
+    background-color: yellow;
+    border-radius: 20px;
+    border:2px solid black;
+font-weight:bold;
+}
+
+button:hover{
+    background-color: yellow;
+    border-radius: 20px;
+    border:2px solid white;
+    font-size:15.5px;
+    transform: scale(1.1);
+     transition: transform 0.3s ease;
+    box-shadow: 0 0 20px 1px cyan;
+}
+
+    </style>
+</head>
+<body>
+    <div>
+        <button id="btn1">Add Data to Localstorage</button>
+        <button id="btn2">Get Data to Localstorage</button>
+        <button id="btn3">Remove Data to Localstorage</button>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+
+const data ={
+name : "haniraj",
+age:23,
+gender:"male",
+address:"room 10 sanjav chawl yadav nagar jogeshwari(w)",
+phone:9594379634,
+dob:30082003,
+subjects:["EDSA","CCV","AIDS","MAD","WPMH"],
+
+};
+
+
+const setdata = () => {
+    localStorage.setItem("objectData",JSON.stringify(data));
+}
+
+const getdata=()=>{
+    const retreveData = JSON.parse(localStorage.getItem("objectData"));
+    console.log("retrived data",retreveData);
+}
+
+const remove =()=>{
+    localStorage.removeItem("objectdata");
+
+    const eng = localStorage.getItem("objectdata",data);
+    console.log("deleted data",eng);
+}
+
+
+ document.getElementById("btn1").addEventListener("click",()=>{
+    setdata();
+ })
+ document.getElementById("btn2").addEventListener("click",()=>{
+    getdata();
+ })
+ document.getElementById("btn3").addEventListener("click",()=>{
+    remove();
+ })
+
+
+
+    </script>
+</body>
+</html>
